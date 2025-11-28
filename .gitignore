@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Laravel
 /vendor
 .env
@@ -56,3 +57,11 @@ api/storage/framework/views/*
 # Public build outputs
 public/dist/
 
+=======
+/vendor
+/node_modules
+/public/storage
+Homestead.yaml
+Homestead.json
+.env
+>>>>>>> 720eed40864c1c1a296cd0d177b503fa9ccff765
