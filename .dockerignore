@@ -1,0 +1,19 @@
+.git
+.gitignore
+**/.DS_Store
+**/Thumbs.db
+
+# Frontend
+public/node_modules
+public/dist
+public/.angular
+
+# Backend
+api/vendor
+api/storage/logs
+api/storage/framework
+
+# Docker
+Dockerfile
+**/Dockerfile
+**/.dockerignore

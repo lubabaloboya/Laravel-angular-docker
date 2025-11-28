@@ -1,0 +1,16 @@
+<div class="step" [ngClass]="'status-' + step.status">
+  <div class="step-header">
+    <h4>{{ step.name }}</h4>
+    <div class="step-status">
+      <mat-form-field appearance="outline">
+        <mat-label>Step status</mat-label>
+        <mat-select [(ngModel)]="step.status" (selectionChange)="onStatusChange($event.value)">
+          <mat-option *ngFor="let status of statuses" [value]="status">
+            {{ status }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+  </div>
+  <p>{{ step.description }}</p>
+</div>

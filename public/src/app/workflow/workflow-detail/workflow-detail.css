@@ -1,0 +1,52 @@
+.workflow-detail {
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+}
+
+.workflow-detail h2 {
+  margin-top: 0;
+  font-size: 2.2rem;
+  color: #2d3748;
+}
+
+.workflow-detail p {
+  color: #4a5568;
+  font-size: 1.1rem;
+  margin-bottom: 2rem;
+}
+
+.tasks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.task-card {
+  flex: 1 1 300px;
+  background: #f7fafc;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  padding: 1.2rem;
+  transition: box-shadow 0.2s;
+}
+
+.task-card:hover {
+  box-shadow: 0 4px 16px rgba(0,0,0,0.10);
+}
+
+@media (max-width: 700px) {
+  .workflow-detail {
+    padding: 1rem;
+  }
+  .tasks {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .task-card {
+    padding: 1rem;
+  }
+}

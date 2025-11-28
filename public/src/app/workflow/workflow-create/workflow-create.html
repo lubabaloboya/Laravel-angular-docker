@@ -1,0 +1,29 @@
+<div class="workflow-form-container">
+  <h2>Create New Workflow</h2>
+  
+  <form [formGroup]="workflowForm" (ngSubmit)="onSubmit()" novalidate>
+    <mat-form-field appearance="fill" style="width: 100%;">
+      <mat-label>Workflow Name</mat-label>
+      <input matInput id="name" formControlName="name" placeholder="Workflow Name" aria-label="Workflow Name">
+      <mat-error *ngIf="workflowForm.get('name')?.errors?.['required']">Name is required</mat-error>
+      <mat-error *ngIf="workflowForm.get('name')?.errors?.['minlength']">Name must be at least 3 characters</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill" style="width: 100%;">
+      <mat-label>Description</mat-label>
+      <textarea matInput id="description" formControlName="description" rows="4" placeholder="Description" aria-label="Description"></textarea>
+      <mat-error *ngIf="workflowForm.get('description')?.errors?.['required']">Description is required</mat-error>
+      <mat-error *ngIf="workflowForm.get('description')?.errors?.['minlength']">Description must be at least 10 characters</mat-error>
+    </mat-form-field>
+
+    <div class="form-actions">
+      <button mat-stroked-button type="button" (click)="onCancel()" [disabled]="isSubmitting">Cancel</button>
+      <button mat-raised-button color="primary" type="submit" [disabled]="workflowForm.invalid || isSubmitting">
+        <span *ngIf="!isSubmitting">Create Workflow</span>
+        <span *ngIf="isSubmitting">Creating...</span>
+      </button>
+    </div>
+
+    <mat-error *ngIf="errorMessage" style="display:block; margin-top:12px;">{{ errorMessage }}</mat-error>
+  </form>
+</div> 

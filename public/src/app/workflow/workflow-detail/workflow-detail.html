@@ -1,0 +1,16 @@
+<div *ngIf="workflow" class="workflow-detail">
+  <h2>{{ workflow.name }}</h2>
+  <p>{{ workflow.description }}</p>
+  
+  <div class="tasks">
+    <div *ngFor="let task of workflow.tasks" class="task-card">
+      <app-task-item 
+        [task]="task" 
+        [workflowId]="workflow.id"
+        (taskStatusChange)="updateTaskStatus($event.taskId, $event.status)"
+        (stepStatusChange)="updateStepStatus(task.id, $event.stepId, $event.status)"
+        >
+      </app-task-item>
+    </div>
+  </div>
+</div>

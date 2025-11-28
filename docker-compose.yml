@@ -1,0 +1,61 @@
+services:
+  api:
+    build:
+      context: ./api
+      dockerfile: Dockerfile
+    container_name: workflow_api
+    ports:
+      - "8080:80"
+    volumes:
+      - ./api:/app
+    environment:
+      - WEB_DOCUMENT_ROOT=/app/public
+      - DB_HOST=mysql
+      - DB_DATABASE=workflow_db
+      - DB_USERNAME=workflow_user
+      - DB_PASSWORD=workflow_pass
+    networks:
+      - workflow
+    depends_on:
+      - mysql
+
+  mysql:
+    image: mysql:5.7
+    container_name: workflow_mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: workflow_db
+      MYSQL_USER: workflow_user
+      MYSQL_PASSWORD: workflow_pass
+      MYSQL_ROOT_PASSWORD: root_password
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - workflow
+
+  public:
+    build:
+      context: ./public
+      dockerfile: Dockerfile
+    container_name: workflow_public
+    ports:
+      - "4200:4200"
+    volumes:
+      - ./public:/app
+      - /app/node_modules
+    environment:
+      - CHOKIDAR_USEPOLLING=true
+    command: npm start -- --host 0.0.0.0
+    networks:
+      - workflow
+
+networks:
+  workflow:
+    driver: bridge
+
+volumes:
+  mysql_data:
+
+

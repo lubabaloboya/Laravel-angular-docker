@@ -1,0 +1,24 @@
+<div class="task" [ngClass]="'status-' + task.status">
+  <div class="task-header">
+    <h3>{{ task.name }}</h3>
+    <div class="task-status">
+      <select [(ngModel)]="task.status" (change)="onTaskStatusChange($any($event.target).value)" title="Task Status">
+        <option value="pending">Pending</option>
+        <option value="in-progress">In Progress</option>
+        <option value="completed">Completed</option>
+        <option value="blocked">Blocked</option>
+      </select>
+    </div>
+  </div>
+  <p>{{ task.description }}</p>
+  
+  <div class="steps">
+    <h4>Steps</h4>
+    <div *ngFor="let step of task.steps" class="step">
+      <app-step-item 
+        [step]="step"
+        (statusChange)="onStepStatusChange(step.id, $event)">
+      </app-step-item>
+    </div>
+  </div>
+</div>

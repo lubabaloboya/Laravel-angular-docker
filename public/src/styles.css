@@ -1,0 +1,75 @@
+@import url('https://fonts.googleapis.com/icon?family=Material+Icons');
+@import '@angular/material/prebuilt-themes/indigo-pink.css';
+/* You can add global styles to this file, and also import other style files */
+/* Global Styles */
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 20px;
+}
+
+/* Workflow List Styles */
+.workflow-list {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.list-group-item {
+  margin-bottom: 10px;
+  border-radius: 5px;
+}
+
+/* Workflow Detail Styles */
+.workflow-detail {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.task-card {
+  background: #f8f9fa;
+  border-radius: 8px;
+  padding: 15px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.task-header, .step-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Status Indicators */
+.status-pending {
+  border-left: 4px solid #ffc107;
+}
+
+.status-in-progress, .status-in-progress {
+  border-left: 4px solid #17a2b8;
+}
+
+.status-completed {
+  border-left: 4px solid #28a745;
+}
+
+.status-blocked {
+  border-left: 4px solid #dc3545;
+}
+
+.steps {
+  margin-top: 15px;
+  padding-left: 15px;
+}
+
+.step {
+  background: white;
+  padding: 10px;
+  margin-bottom: 10px;
+  border-radius: 5px;
+}
+
+select {
+  padding: 5px;
+  border-radius: 4px;
+  border: 1px solid #ddd;
+}
